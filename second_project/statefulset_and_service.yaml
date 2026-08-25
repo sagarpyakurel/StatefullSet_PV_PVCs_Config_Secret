@@ -42,10 +42,16 @@ spec:
           
           env:
             - name: MYSQL_ROOT_PASSWORD
-              value: root            
+              valueFrom:
+                secretKeyRef:
+                  name: mysql-secret
+                  key: mysqlrootpassword
+
             - name: MYSQL_DATABASE
-              value: devops
-        
+              valueFrom:
+                configMapKeyRef:
+                  name: mysql-config-map
+                  key: mysqldatabasename
           volumeMounts:
             - name: mysql-data
               mountPath: /var/lib/mysql
@@ -58,6 +64,4 @@ spec:
         resources:
           requests:
             storage: 1Gi
-    
-
-
+  

@@ -25,7 +25,7 @@ metadata:
 
 spec:
   serviceName: mysql-service
-  replicas: 3
+  replicas: 2
   selector:
     matchLabels:
       app: mysql
@@ -44,7 +44,7 @@ spec:
             - name: MYSQL_ROOT_PASSWORD
               value: root            
             - name: MYSQL_DATABASE
-              value: mysql
+              value: devops
         
           volumeMounts:
             - name: mysql-data
